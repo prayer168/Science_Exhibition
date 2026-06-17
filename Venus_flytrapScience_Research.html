@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="捕蠅草如何在不到一秒內完成高速閉合？2026 年 Science 研究指出，關鍵可能不是快速輸水，而是外表皮細胞壁快速軟化與彈性能量釋放。" />
+  <title>捕蠅草登上 Science：細胞壁軟化如何驅動高速閉合？</title>
+  <style>
+    :root{
+      --green:#1f6b49;
+      --green-2:#2f8b61;
+      --lime:#dff3c8;
+      --cream:#fbfaf4;
+      --ink:#21312a;
+      --muted:#607068;
+      --accent:#f2b544;
+      --danger:#c94b40;
+      --card:#ffffff;
+      --line:#dbe5df;
+      --shadow:0 18px 48px rgba(27,75,52,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, rgba(170,220,175,.26), transparent 25rem),
+        linear-gradient(180deg,#f7fbf5 0%,var(--cream) 55%,#eef6ef 100%);
+      font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+      line-height:1.85;
+    }
+    a{color:var(--green);text-underline-offset:4px}
+    .hero{
+      min-height:72vh;
+      display:grid;
+      place-items:center;
+      padding:64px 20px 44px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::before,.hero::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      filter:blur(1px);
+      opacity:.55;
+    }
+    .hero::before{width:360px;height:360px;background:#dff3c8;left:-130px;top:-80px}
+    .hero::after{width:280px;height:280px;background:#f8dfa7;right:-90px;bottom:-60px}
+    .hero-inner{
+      width:min(1120px,100%);
+      display:grid;
+      grid-template-columns:1.12fr .88fr;
+      gap:50px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+    .eyebrow{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:7px 13px;border-radius:999px;
+      background:#e8f5e8;color:var(--green);
+      font-weight:800;font-size:.92rem;letter-spacing:.04em;
+    }
+    h1{
+      margin:20px 0 18px;
+      font-size:clamp(2.35rem,5.5vw,5rem);
+      line-height:1.08;
+      letter-spacing:-.045em;
+    }
+    h1 span{color:var(--green)}
+    .lead{font-size:clamp(1.05rem,1.8vw,1.3rem);color:#45564d;max-width:760px}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .tag{
+      border:1px solid #cadecf;background:rgba(255,255,255,.72);
+      padding:6px 11px;border-radius:10px;font-size:.92rem;font-weight:700;
+    }
+    .flytrap-card{
+      background:rgba(255,255,255,.76);
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:var(--shadow);
+      border-radius:30px;
+      padding:20px;
+      backdrop-filter:blur(10px);
+    }
+    .flytrap-card svg{width:100%;height:auto;display:block}
+    main{width:min(920px,calc(100% - 32px));margin:auto;padding:20px 0 80px}
+    .summary{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:-32px auto 42px;
+      position:relative;z-index:2;
+    }
+    .metric{
+      background:var(--card);border:1px solid var(--line);
+      box-shadow:0 12px 32px rgba(32,80,55,.08);
+      border-radius:18px;padding:20px;
+    }
+    .metric strong{display:block;font-size:1.55rem;color:var(--green)}
+    article{
+      background:rgba(255,255,255,.88);
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:clamp(24px,5vw,54px);
+      box-shadow:var(--shadow);
+    }
+    h2{font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.3;margin:2.4em 0 .7em;color:#174f37}
+    h2:first-child{margin-top:0}
+    h3{font-size:1.25rem;margin-top:1.8em;color:#245c43}
+    .highlight{
+      border-left:6px solid var(--accent);
+      background:#fff8e7;padding:18px 20px;border-radius:0 14px 14px 0;
+      margin:24px 0;font-weight:700;
+    }
+    .note{
+      background:#eef7f1;border:1px solid #cfe6d6;
+      padding:18px 20px;border-radius:14px;margin:24px 0;
+    }
+    .warning{
+      background:#fff2ef;border:1px solid #f0cbc5;
+      padding:18px 20px;border-radius:14px;margin:24px 0;
+    }
+    .engine{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0;
+    }
+    .step{
+      padding:20px;border-radius:18px;background:#f5faf6;border:1px solid #d7e7db;
+      position:relative;
+    }
+    .step b{
+      display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+      background:var(--green);color:white;margin-bottom:10px;
+    }
+    .step:not(:last-child)::after{
+      content:"→";position:absolute;right:-12px;top:42%;font-size:1.45rem;color:var(--green);
+      z-index:2;
+    }
+    .compare{
+      width:100%;border-collapse:collapse;margin:24px 0;font-size:.96rem;
+      overflow:hidden;border-radius:14px;
+    }
+    .compare th,.compare td{padding:14px;border:1px solid var(--line);vertical-align:top}
+    .compare th{background:#e9f5ec;color:#194f37;text-align:left}
+    .links{display:grid;gap:12px;margin-top:18px}
+    .source{
+      display:block;text-decoration:none;padding:16px 18px;
+      border:1px solid var(--line);border-radius:14px;background:#fbfdfb;
+      transition:.2s ease;
+    }
+    .source:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(32,80,55,.09)}
+    .source strong{display:block;color:var(--green)}
+    .source small{color:var(--muted)}
+    footer{text-align:center;color:var(--muted);padding:30px 16px 50px;font-size:.9rem}
+    .top{
+      position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+      display:grid;place-items:center;background:var(--green);color:white;text-decoration:none;
+      box-shadow:0 10px 25px rgba(31,107,73,.3);font-weight:900;
+    }
+    @media(max-width:780px){
+      .hero{padding-top:42px}
+      .hero-inner{grid-template-columns:1fr;gap:28px}
+      .flytrap-card{max-width:520px;margin:auto}
+      .summary,.engine{grid-template-columns:1fr}
+      .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-22px}
+      article{border-radius:20px}
+      .compare{font-size:.88rem}
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">🌱 2026《Science》植物生物力學研究</div>
+        <h1>捕蠅草的高速陷阱：<span>不是快速輸水，而是細胞壁變軟</span></h1>
+        <p class="lead">
+          捕蠅草能在極短時間內合起捕蟲葉。最新研究指出，這個動作的關鍵，
+          可能是外表皮細胞壁在約一秒內快速軟化，釋放葉片中預先儲存的彈性能量。
+        </p>
+        <div class="meta">
+          <span class="tag">高速植物運動</span>
+          <span class="tag">細胞壁力學</span>
+          <span class="tag">彈跳屈曲</span>
+          <span class="tag">仿生科技</span>
+        </div>
+      </div>
+      <div class="flytrap-card" aria-label="捕蠅草機制示意圖">
+        <svg viewBox="0 0 560 500" role="img">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#77b957"/>
+              <stop offset="1" stop-color="#2e7a4d"/>
+            </linearGradient>
+            <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity=".18"/></filter>
+          </defs>
+          <path d="M278 485 C274 405 282 350 280 286" stroke="#3c7c49" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <path d="M280 290 C220 262 150 218 91 136 C165 101 243 105 282 170 C326 102 410 97 477 136 C417 219 348 264 280 290Z"
+                fill="url(#g1)" filter="url(#shadow)"/>
+          <path d="M282 170 C280 202 280 252 280 290" stroke="#dcefae" stroke-width="7" fill="none"/>
+          <g fill="none" stroke="#f2e1a4" stroke-width="5" stroke-linecap="round">
+            <path d="M102 144 L76 116"/><path d="M127 131 L109 96"/><path d="M158 119 L148 82"/>
+            <path d="M195 112 L191 75"/><path d="M234 119 L241 79"/>
+            <path d="M466 144 L492 116"/><path d="M441 131 L459 96"/><path d="M410 119 L420 82"/>
+            <path d="M373 112 L377 75"/><path d="M334 119 L327 79"/>
+          </g>
+          <circle cx="282" cy="170" r="18" fill="#f0bb43"/>
+          <path d="M172 326 C124 289 106 244 106 207" stroke="#88b98c" stroke-width="5" fill="none" stroke-dasharray="10 10"/>
+          <path d="M394 326 C442 289 460 244 460 207" stroke="#88b98c" stroke-width="5" fill="none" stroke-dasharray="10 10"/>
+          <text x="280" y="362" text-anchor="middle" font-size="24" fill="#245c43" font-weight="700">細胞壁快速軟化</text>
+          <text x="280" y="396" text-anchor="middle" font-size="21" fill="#51675a">釋放預存彈性能量</text>
+          <text x="280" y="430" text-anchor="middle" font-size="21" fill="#51675a">觸發彈跳屈曲與高速閉合</text>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary">
+      <div class="metric"><strong>約 0.1–0.2 秒</strong>捕蟲葉可完成快速閉合</div>
+      <div class="metric"><strong>約 1 秒</strong>外表皮細胞壁發生快速軟化</div>
+      <div class="metric"><strong>30–150 秒</strong>水分穿越葉片所需時間，明顯過慢</div>
+    </section>
+
+    <article>
+      <h2>百年謎題：沒有肌肉，植物如何高速捕獵？</h2>
+      <p>
+        捕蠅草（<em>Dionaea muscipula</em>）的捕蟲葉具有特殊的雙葉瓣結構。
+        當昆蟲在短時間內連續碰觸感覺毛，葉片就會快速閉合，把獵物困在其中。
+        這種速度遠超過多數植物運動，因此長期以來一直是植物生理學與生物力學的重要謎題。
+      </p>
+      <p>
+        過去常見的解釋是：刺激引起水分快速移動，細胞膨壓改變，進而驅動葉片閉合。
+        然而，2026 年刊登於《Science》的研究認為，水分重新分配的速度不足以解釋捕蠅草的瞬間閉合。
+      </p>
+
+      <div class="highlight">
+        核心發現：捕蠅草不是單純依靠「快速輸水」完成閉合，而是透過外表皮細胞壁快速軟化，
+        釋放葉片內已儲存的機械能。
+      </div>
+
+      <h2>研究團隊如何找出真正的驅動機制？</h2>
+      <p>研究團隊結合多種實驗與模型工具，從葉片運動、細胞壓力到組織力學逐層分析：</p>
+      <ul>
+        <li><strong>三維運動分析：</strong>追蹤葉片閉合過程中的形狀與速度變化。</li>
+        <li><strong>細胞壓力探針：</strong>檢查快速閉合時是否伴隨足以驅動運動的膨壓改變。</li>
+        <li><strong>原位奈米壓痕：</strong>直接測量受刺激前後，葉片表皮細胞壁的剛性。</li>
+        <li><strong>有限元素分析：</strong>模擬細胞壁軟化如何使葉片變形並發生彈跳屈曲。</li>
+      </ul>
+
+      <h2>關鍵證據：水分運輸實在太慢</h2>
+      <p>
+        研究估算，水分穿越捕蟲葉組織約需 30 至 150 秒；但捕蟲葉的快速閉合只需要零點幾秒。
+        兩者相差非常大，因此快速水分運輸難以成為主要的直接驅動來源。
+      </p>
+      <div class="note">
+        這不代表水分與膨壓對捕蠅草完全不重要。水分仍可協助維持組織狀態，
+        但最新研究把高速閉合的直接關鍵，指向「材料剛性快速改變」與「預存彈性能量釋放」。
+      </div>
+
+      <h2>捕蠅草的三段式力學引擎</h2>
+      <div class="engine">
+        <div class="step"><b>1</b><br><strong>細胞壁軟化</strong><br>外表皮細胞壁的剛性迅速下降。</div>
+        <div class="step"><b>2</b><br><strong>預應力釋放</strong><br>葉片原先儲存的彈性能量開始釋放。</div>
+        <div class="step"><b>3</b><br><strong>彈跳屈曲</strong><br>葉片跨越不穩定點，瞬間翻轉並閉合。</div>
+      </div>
+
+      <p>
+        這個過程可想像成按壓一個略微彎曲的塑膠片：一開始形變並不快，
+        但當結構跨過臨界點，就會突然「啪」一聲翻向另一側。
+        捕蠅草利用的正是類似的彈跳屈曲效應。
+      </p>
+
+      <h2>「30～40% 變軟」應如何理解？</h2>
+      <p>
+        科普報導常以「細胞壁剛性下降約 30～40%」描述研究結果。
+        較精確的理解是：實驗量測與模型估算都顯示外表皮細胞壁出現顯著軟化，
+        但不同數字可能分別來自實際量測值與模型推估值，不宜視為完全相同的單一測量。
+      </p>
+
+      <table class="compare">
+        <thead>
+          <tr><th>舊有常見解釋</th><th>2026 年研究提出的重點</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>水分快速移動造成膨壓變化</td><td>水分運輸速度不足以解釋零點幾秒的閉合</td></tr>
+          <tr><td>細胞像液壓裝置般直接推動葉片</td><td>表皮細胞壁軟化，釋放預先儲存的機械能</td></tr>
+          <tr><td>運動主要依賴液體重新分配</td><td>運動仰賴材料性質改變與結構彈跳屈曲</td></tr>
+        </tbody>
+      </table>
+
+      <h2>研究帶來哪些仿生科技靈感？</h2>
+      <p>
+        捕蠅草展示了一種不靠肌肉、馬達或大量液體輸送的快速運動方式：
+        只要在正確位置改變材料剛性，就能釋放結構中預存的能量。
+        這種概念可能應用於軟體機器人、智慧材料、自主變形結構、微機電系統、
+        生醫裝置與仿生致動器。
+      </p>
+
+      <div class="highlight">
+        一句話總結：捕蠅草以「細胞壁快速軟化＋預存彈性能量＋彈跳屈曲」，
+        完成植物界最迅速的動作之一。
+      </div>
+
+      <h2>閱讀時需要注意的說法</h2>
+      <div class="warning">
+        <strong>「0.1 秒完成捕獵」</strong>較適合改成「約 0.1～0.2 秒完成捕蟲葉閉合」。
+        捕捉、密封與消化是不同階段，完整消化仍需更長時間。
+      </div>
+      <div class="warning">
+        <strong>「瞬間變軟」</strong>屬於科普化說法。論文與新聞稿描述的是約一秒尺度的快速軟化，
+        再由彈跳屈曲放大為更快速的閉合。
+      </div>
+      <div class="warning">
+        <strong>「推翻百年假說」</strong>略顯誇張。較嚴謹的說法是：
+        研究排除了快速水分重新分配作為主要直接驅動力，並提出更完整的力學機制。
+      </div>
+
+      <h2>原始論文與延伸閱讀</h2>
+      <p>
+        原始論文頁面可能受訂閱權限限制；下列 Science 官方頁面與 AAAS 新聞稿可用來核對題名、
+        DOI、出版日期及研究重點。
+      </p>
+      <div class="links">
+        <a class="source" href="https://www.science.org/doi/10.1126/science.aed5051" target="_blank" rel="noopener">
+          <strong>Science 原始論文：Fast cell wall softening causes Venus flytrap closure</strong>
+          <small>DOI：10.1126/science.aed5051｜出版日期：2026-06-11</small>
+        </a>
+        <a class="source" href="https://www.science.org/doi/pdf/10.1126/science.aed5051" target="_blank" rel="noopener">
+          <strong>Science 官方 PDF 入口</strong>
+          <small>能否下載全文取決於期刊開放狀態或個人／機構訂閱權限。</small>
+        </a>
+        <a class="source" href="https://www.eurekalert.org/news-releases/1131250" target="_blank" rel="noopener">
+          <strong>AAAS／EurekAlert! 研究新聞稿</strong>
+          <small>Softening cell walls provide the snap to a Venus flytrap</small>
+        </a>
+      </div>
+
+      <h2>資料來源</h2>
+      <p>
+        Ryu, J., Colombani, M., Mollier, C., et al. (2026).
+        <em>Fast cell wall softening causes Venus flytrap closure</em>.
+        Science, 392(6803), 1183–1187. DOI: 10.1126/science.aed5051。
+      </p>
+      <p>
+        本文為科普整理，並非原始論文全文翻譯。涉及數值與機制時，應以期刊正式版本為準。
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    網頁文章製作日期：2026 年 6 月 17 日｜適合科普閱讀、自然科教學與環境教育分享
+  </footer>
+  <a class="top" href="#top" aria-label="回到頁首">↑</a>
+</body>
+</html>
